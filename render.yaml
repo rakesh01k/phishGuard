@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: phishguard-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_SAFE_BROWSING_ENABLED
+        value: "false"
