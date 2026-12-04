@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+frontend/dist/
+.env
+dataset/*
+!dataset/.gitkeep
+models/*.joblib
+models/metrics.json
+!models/.gitkeep
+.DS_Store
+frontend/.env.local
+.vscode/
+work/
+
+# Generated submission bundle
+PhishGuard_Submission.zip
+
+.venv312/

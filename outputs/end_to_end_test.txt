@@ -1,0 +1,7 @@
+GET /health: HTTP 200 {"model_loaded": true, "model_version": "Random Forest", "online_lookup_enabled": false, "status": "ok"}
+POST /predict (phishing-like): HTTP 200 {"confidence": 0.89, "model_version": "Random Forest", "prediction": "phishing", "prediction_source": "url_model", "probability_phishing": 0.89, "risk_level": "high", "top_signals": ["Ablation estimate: suspicious-keyword count = 4.0 raised the model score by 30.0 percentage points; replacing it with the training median (0) lowers the score to 59.0%.", "Ablation estimate: hostname character entropy = 4.017824858003425 raised the model score by 4.5 percentage points; replacing it with the training median (3.55527) lowers the score to 84.5%.", "Ablation estimate: path length = 6.0 raised the model score by 4.0 percentage points; replacing it with the training median (19) lowers the score to 85.0%."]}
+POST /predict (known-legitimate): HTTP 200 {"confidence": 0.95, "model_version": "Random Forest", "prediction": "legitimate", "prediction_source": "trusted_domain_rule", "probability_phishing": 0.05, "risk_level": "low", "top_signals": ["Hostname matches a built-in trusted-domain list; this cannot detect a compromised site."]}
+POST /predict (empty): HTTP 422
+POST /predict (too-long): HTTP 422
+POST /predict (not-a-url): HTTP 422
+model_loaded_during_startup: True

@@ -1,0 +1,20 @@
+# Keep the deployment build context small and prevent secret/local files from entering an image.
+.git
+.venv
+**/.venv
+node_modules
+**/node_modules
+frontend/dist
+.pytest_cache
+**/.pytest_cache
+__pycache__
+**/__pycache__
+.env
+**/.env
+frontend/.env.local
+*.pyc
+.DS_Store
+work
+outputs
+dataset/*
+!dataset/.gitkeep

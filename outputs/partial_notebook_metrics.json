@@ -1,0 +1,72 @@
+{
+  "dataset": "phishing_and_benign_websites.csv",
+  "rows_before_cleaning": 38800,
+  "rows_after_cleaning": 35502,
+  "duplicates_removed": 3298,
+  "class_counts": {
+    "0": 18701,
+    "1": 16801
+  },
+  "split_method": "domain-group split (heuristic registrable domain; approximate PSL)",
+  "split_rows": {
+    "train": 20850,
+    "validation": 5896,
+    "test": 8756
+  },
+  "selected_model": "Random Forest",
+  "validation_metrics": {
+    "accuracy": 0.8600746268656716,
+    "precision_phishing": 0.8608667318344738,
+    "recall_phishing": 0.8690789473684211,
+    "f1_phishing": 0.8649533475200524,
+    "roc_auc": 0.9263547771082118,
+    "pr_auc": 0.9326023768046324
+  },
+  "test_metrics": {
+    "accuracy": 0.857012334399269,
+    "precision_phishing": 0.8065068493150684,
+    "recall_phishing": 0.8311764705882353,
+    "f1_phishing": 0.8186558516801854,
+    "roc_auc": 0.9319312590607566,
+    "pr_auc": 0.9038376149498797
+  },
+  "random_state": 42,
+  "cv_folds": 5,
+  "cross_validation": {
+    "Logistic Regression": {
+      "recall_mean": 0.6597833051161561,
+      "f1_mean": 0.7379299212638868,
+      "roc_auc_mean": 0.8659946194359248,
+      "pr_auc_mean": 0.8815437148409024,
+      "recall_std": 0.01271072492038454,
+      "f1_std": 0.008871482769367948,
+      "roc_auc_std": 0.007523170122016088,
+      "pr_auc_std": 0.007320184579116426
+    },
+    "Random Forest": {
+      "recall_mean": 0.8667108549525336,
+      "f1_mean": 0.8810533046202549,
+      "roc_auc_mean": 0.9547002919473861,
+      "pr_auc_mean": 0.9561740251966204,
+      "recall_std": 0.01136240744298858,
+      "f1_std": 0.006182390084804369,
+      "roc_auc_std": 0.003259601971667764,
+      "pr_auc_std": 0.00323924432859691
+    }
+  },
+  "randomized_search": {
+    "best_params": {
+      "classifier__n_estimators": 50,
+      "classifier__min_samples_leaf": 1,
+      "classifier__max_depth": null
+    },
+    "best_cv_phishing_recall": 0.866131750936382,
+    "cv_folds": 5
+  },
+  "quick_run": false,
+  "partial_run": true,
+  "booster_blockers": [
+    "XGBoost unavailable: XGBoostError; see recorded training error for missing macOS libomp runtime",
+    "LightGBM unavailable: ModuleNotFoundError; macOS libomp.dylib could not be loaded"
+  ]
+}
