@@ -9,3 +9,5 @@ services:
     envVars:
       - key: GOOGLE_SAFE_BROWSING_ENABLED
         value: "false"
+      - key: FRONTEND_ORIGIN
+        value: https://phishguard-ui-wheat.vercel.app
